@@ -1,0 +1,170 @@
+[
+ {
+  "file": "img/hero-evergreen.webp",
+  "photographer": "WJW Architects (Evergreen Senior Living at Parkview Campus, Orland Park, IL)",
+  "url": "https://wjwarchitects.com/work/evergreen-senior-living-at-parkview-campus/",
+  "license": "Not licensed: copied for the mockup only, do not share"
+ },
+ {
+  "file": "img/hero-southern-home.webp",
+  "photographer": "Adam Kring",
+  "url": "https://unsplash.com/photos/uqCMurxrzZc",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/cta-porch.webp",
+  "photographer": "Clay Banks",
+  "url": "https://unsplash.com/photos/5urBxoebDbQ",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/care-independent.webp",
+  "photographer": "Anna Stampfli",
+  "url": "https://unsplash.com/photos/W3NqqtlK8ic",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/care-assisted.webp",
+  "photographer": "Age Cymru",
+  "url": "https://unsplash.com/photos/GPrh_GLiWCI",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/care-memory.webp",
+  "photographer": "Loume Visser",
+  "url": "https://unsplash.com/photos/lDCm3Aw3m0I",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/care-nursing.webp",
+  "photographer": "Vitaly Gariev",
+  "url": "https://unsplash.com/photos/7M5YI0RM3uA",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/care-ccrc.webp",
+  "photographer": "Vincent Yap",
+  "url": "https://unsplash.com/photos/KRweJUawwbM",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-nashville.webp",
+  "photographer": "Matthew Jungling",
+  "url": "https://unsplash.com/photos/pk0taMZllqE",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-franklin.webp",
+  "photographer": "Elijah Crouch",
+  "url": "https://unsplash.com/photos/V3_e2wNgDGY",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-knoxville.webp",
+  "photographer": "Stephen Ellis",
+  "url": "https://unsplash.com/photos/17I0RhymL9M",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-chattanooga.webp",
+  "photographer": "Cassidy Dickens",
+  "url": "https://unsplash.com/photos/ux8lAAkkj3U",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-memphis.webp",
+  "photographer": "Joshua J. Cotten",
+  "url": "https://unsplash.com/photos/HZ6anJ8dnoM",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-murfreesboro.webp",
+  "photographer": "Joseph Miller",
+  "url": "https://unsplash.com/photos/AU3piScvxTw",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-clarksville.webp",
+  "photographer": "Elmer Canas",
+  "url": "https://unsplash.com/photos/Q2bk2eYfH-Y",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-johnson-city.webp",
+  "photographer": "Scott Greer",
+  "url": "https://unsplash.com/photos/nny7TytgKPA",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/guide-types.webp",
+  "photographer": "Jelly Marketing",
+  "url": "https://unsplash.com/photos/lWpWaBG35Kk",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/guide-cost.webp",
+  "photographer": "Vitaly Gariev",
+  "url": "https://unsplash.com/photos/_nl1owGBorc",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/guide-touring.webp",
+  "photographer": "Land O'Lakes, Inc.",
+  "url": "https://unsplash.com/photos/7BXmH9YzNAI",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/guide-when.webp",
+  "photographer": "Logan Weaver",
+  "url": "https://unsplash.com/photos/TtmCQskf6xs",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/guide-memory.webp",
+  "photographer": "David Cayeros",
+  "url": "https://unsplash.com/photos/YHlx3DVmm0o",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-new-york.webp",
+  "photographer": "Patrick Tomasso",
+  "url": "https://unsplash.com/photos/SVVTZtTGyaU",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-los-angeles.webp",
+  "photographer": "Joel Mott",
+  "url": "https://unsplash.com/photos/7zODz1HMHK4",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-houston.webp",
+  "photographer": "Alisa Matthews",
+  "url": "https://unsplash.com/photos/MoEsShvG7wI",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-seattle.webp",
+  "photographer": "Jeremy Mowery",
+  "url": "https://unsplash.com/photos/tAg0BTHnw4A",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-miami.webp",
+  "photographer": "Rolando Yera",
+  "url": "https://unsplash.com/photos/1T4xUbhjmmk",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-denver.webp",
+  "photographer": "Bill Griepenstroh",
+  "url": "https://unsplash.com/photos/Q9X_p5dDq_8",
+  "license": "Unsplash License"
+ },
+ {
+  "file": "img/city-minneapolis.webp",
+  "photographer": "Weston M",
+  "url": "https://unsplash.com/photos/69euBwm16J0",
+  "license": "Unsplash License"
+ }
+]
