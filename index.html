@@ -1126,6 +1126,7 @@ body.has-gbar .side{top:196px}
 body.has-gbar .rvs,body.has-gbar .plc,body.has-gbar [id]{scroll-margin-top:200px}
 @media(max-width:760px){.gbar{top:68px}.gbar-in{padding-block:8px;gap:8px}.gbar .sf.compact.gsf{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;border-radius:99px!important;padding:4px 4px 4px 0!important;margin:0!important}.gbar .sf.compact.gsf .fld:first-child{padding:4px 14px!important;grid-column:auto!important;min-width:0}.gbar .sf.compact.gsf label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.gbar .sf.compact.gsf input{min-height:36px!important;font-size:16px!important}.gbar .sf.compact.gsf .btn{grid-column:auto!important;margin:0!important;min-height:44px!important;padding-inline:16px!important;font-size:15px!important}.sf.compact.gsf .fld:nth-child(2),.sf.compact.gsf .fld:nth-child(3){display:none}.sf.compact.gsf .fld:first-child{border-right:0}
  .gch{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.gch::-webkit-scrollbar{display:none}.gc{white-space:nowrap;flex:none}}
+.rv-cl{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}.fnote{margin-top:14px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -1172,7 +1173,7 @@ body.has-gbar .rvs,body.has-gbar .plc,body.has-gbar [id]{scroll-margin-top:200px
   <a class="nl only-mm com-nl" href="#community" data-csign="in"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M7 10h4M7 14h4M7 18h4M3 21h18"/></svg><span class="cl-t">Community sign in</span></span></a>
   <a class="nl only-mm" href="#saved">Saved communities</a>
  </nav>
- <div class="navr"><button class="btn ghost com-btn" id="comBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M7 10h4M7 14h4M7 18h4M3 21h18"/></svg><span class="cl-l">Community sign in</span><span class="cl-s">Communities</span></button>
+ <div class="navr"><button class="btn ghost com-btn" id="comBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M7 10h4M7 14h4M7 18h4M3 21h18"/></svg><span class="cl-l">For Providers</span><span class="cl-s">For Providers</span></button>
   <a class="icon-btn sv" href="#saved" aria-label="Saved communities"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.5s-7.4-4.5-9.3-9C1.3 7.8 3.6 4.5 7.1 4.5c2 0 3.5 1 4.9 2.8 1.4-1.8 2.9-2.8 4.9-2.8 3.5 0 5.8 3.3 4.4 7-1.9 4.5-9.3 9-9.3 9z"/></svg><span class="badge" id="savedN" hidden></span></a>
   <span id="acct"></span><button class="icon-btn burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></header>
@@ -2819,7 +2820,7 @@ function card(f){
   return `<li class="lc" id="c-${id}"><div class="lc-m"><div class="car" data-car="${id}"><div class="car-t">${Array.from({length:nPh},(_,k)=>`<div class="car-s" data-k="${k}">${k?'':art(f,0)+ill(f,0)}</div>`).join('')}</div>
    <button class="car-b prv" type="button" aria-label="Previous photo of ${esc(f.name)}" hidden>${si('chev',16,2.4)}</button><button class="car-b nxt" type="button" aria-label="Next photo of ${esc(f.name)}">${si('chev',16,2.4)}</button>
    <div class="car-d" aria-hidden="true">${Array.from({length:nPh},(_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div></div>${flag}${heart(f)}</div>
-  <div class="lc-b"><div class="lc-t"><h3><a href="#f-${id}">${esc(f.name)}</a></h3>${r?`<span class="lc-r" title="Medicare overall star rating">★ ${r}<small>Medicare</small></span>`:''}</div>
+  <div class="lc-b"><div class="lc-t"><h3><a href="#f-${id}">${esc(f.name)}</a></h3>${(()=>{const c=combined(f);return c?`<span class="lc-r" title="Combined score${c.sample?' (sample)':''}">★ ${c.v.toFixed(1)}<small>${c.sample?'Sample':c.n+' reviews'}</small></span>`:r?`<span class="lc-r" title="Medicare overall star rating">★ ${r}<small>Medicare</small></span>`:''})()}</div>
   <p class="lc-l">${esc(f.c)}, ${f.sc}${f.dist!=null?` · <span class="dist">${f.ap?'about '+f.dist.toFixed(0)+' mi (ZIP area)':away(f.dist)}</span>`:''}</p>
   <p class="lc-s">${svc}</p>${am.length?`<p class="lc-a">${am.map(a=>`<span>${a}</span>`).join('')}</p>`:''}
   <p class="lc-p">${price}</p>
@@ -2848,8 +2849,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-q],[data-c
 
 window.addEventListener('resize',()=>{const g=$('#gbar'),nh=$('#nav')?.offsetHeight;if(g&&nh)g.style.top=nh+'px'},{passive:true});
 /* ---------- search bar shown on every page (the results page has its own in the same place) ---------- */
-const GCH=[['published','Price published'],['secured','Memory care unit'],['ccrc','Continuing care'],['clean','No disciplinary actions'],['small','Small homes']];
-function gbarRender(h){const g=$('#gbar');if(!g)return;if(h==='search'){g.innerHTML='';g.hidden=true;document.body.classList.remove('has-gbar');return}
+const GCH=[['medicare','Medicare accepted'],['medicaid','Medicaid accepted'],['va','VA Aid & Attendance'],['pets','Pet friendly'],['r45','Rating 4.5+'],['respite','Respite stays']];
+const FNOTE={va:'VA Aid & Attendance is paid to the veteran or surviving spouse and can go toward any licensed assisted living, memory care or nursing home, so this shows licensed care communities. Ask each one how they work with VA benefits.',pets:'Pet policies come from communities themselves. In this preview, only communities that marked “Pet friendly” in their profile show up.',respite:'Respite stays come from communities themselves. In this preview, only communities that marked “Respite stays” in their profile show up.',r45:'Uses the combined score. Google and Yelp numbers are samples until those accounts are connected.'};
+function featNote(){const ks=S.feat.filter(k=>FNOTE[k]);const rl=$('.rlay');if(!ks.length||!rl)return;const n=document.createElement('div');n.className='wrap';n.innerHTML=ks.map(k=>`<p class="note fnote"><b>${esc(FEAT[k][0])}:</b> ${FNOTE[k]}</p>`).join('');rl.parentElement.before(n)}
+function gbarRender(h){const g=$('#gbar');if(!g)return;if(h==='search'){g.innerHTML='';g.hidden=true;document.body.classList.remove('has-gbar');featNote();return}
   g.hidden=false;document.body.classList.add('has-gbar');const nh=$('#nav')?.offsetHeight;if(nh)g.style.top=nh+'px';const on=S.care.length||S.feat.length||S.q||S.pmin>0||S.pmax<PMAX;
   g.innerHTML=`<div class="wrap gbar-in">${searchForm('bar')}<div class="gch" role="group" aria-label="Quick filters">${GCH.map(([k,l])=>`<button type="button" class="gc" data-gch="${k}" aria-pressed="${S.feat.includes(k)}">${l}</button>`).join('')}${on?'<button type="button" class="gc-r" id="gReset">Reset filters</button>':''}</div></div>`;
   bindSearch();
@@ -3165,7 +3168,7 @@ function results(){
      <label class="ck"><input type="checkbox" id="onlyp" ${S.onlyPriced?'checked':''}>Only published prices</label>
      <p class="hint">Prices exist only where a community publishes one (or, in Tennessee, as a labelled estimate). Daily nursing-home rates are matched by their monthly equivalent. <a href="#about-estimates">How we estimate</a></p></fieldset>
     <fieldset><legend>Care type</legend>${Object.entries(SV).map(([k,v])=>`<label class="ck"><input type="checkbox" data-c="${k}" ${S.care.includes(k)?'checked':''}>${v}<span class="cnt">${cnt(k).toLocaleString()}</span></label>`).join('')}</fieldset>
-    <fieldset><legend>Features <span class="mut xs" style="font-weight:500">from official records</span></legend>${Object.entries(FEAT).map(([k,[l,fn]])=>`<label class="ck"><input type="checkbox" data-ft="${k}" ${S.feat.includes(k)?'checked':''}>${l}<span class="cnt">${F.filter(f=>f.op&&fn(f)).length.toLocaleString()}</span></label>`).join('')}</fieldset>
+    <fieldset><legend>Features</legend>${Object.entries(FEAT).map(([k,[l,fn]])=>`<label class="ck"><input type="checkbox" data-ft="${k}" ${S.feat.includes(k)?'checked':''}>${l}<span class="cnt">${F.filter(f=>f.op&&fn(f)).length.toLocaleString()}</span></label>`).join('')}</fieldset>
     <fieldset id="radf"><legend><label for="rad">Distance</label></legend><select id="rad">${[5,10,15,25,50,100].map(m=>`<option value="${m}" ${S.radius===m?'selected':''}>Within ${m} miles</option>`).join('')}</select></fieldset>
     <fieldset><legend>License status</legend><label class="ck"><input type="checkbox" id="ina" ${S.inactive?'checked':''}>Include inactive and closed</label></fieldset>
     <div class="flt-f"><button class="btn" id="clr" type="button">Clear all</button><button class="btn dark" id="fdone" type="button">Show results</button></div>
@@ -3304,7 +3307,7 @@ function facility(f){
   const LST=f.st==='listed',LS=f.st==='certified'?'Medicare certification':LST?'Caring.com listing':'State license';
   const amen=[...(f.sv||[]).map(s=>[SV[s],f.st==='certified'?'Based on Medicare certification':LST?'Based on its Caring.com listing':'Based on state license']),...(f.sb?[[`${f.sb} secured memory care beds`,LS]]:[]),...(L.ad?[[`${L.ad} adult day care places`,LS]]:[]),...(f.b?[[f.st==='certified'?`${f.b} Medicare-certified beds`:`Licensed for ${f.b} residents`,LS]]:[]),...(f.m?.pt?[[`Accepts ${f.m.pt}`,'Medicare certification']]:[])];
   app.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> › <a href="#search" data-q="${esc(stName(f.sc))}">${esc(stName(f.sc))}</a> › <a href="#search" data-q="${esc(f.co)} County, ${f.sc}">${esc(f.co)} County</a> › <a href="#search" data-q="${esc(f.c)}, ${f.sc}">${esc(f.c)}</a></nav>
-  <div class="dtop"><div><h1>${esc(f.name)}</h1><div class="dsub"><span>${esc(f.a)}, ${esc(f.c)}, ${f.sc} ${esc(f.z)}</span>${f.m?.r?.[0]?`<span><b>★ ${f.m.r[0]} of 5</b> Medicare overall rating</span>`:''}${(()=>{const R=RV()[f.id]||[];return `<span><a class="rvlink" href="#rv">${R.length?`★ ${mean(R.map(r=>r.stars)).toFixed(1)} · ${R.length} review${R.length>1?'s':''}`:'Reviews'}</a></span>`})()}<span class="chip ${sc}">${f.st==='licensed'||f.st==='certified'?ICON.shield:''}${sl}</span>${f.pr?'<span class="chip good">Price published</span>':''}</div></div>
+  <div class="dtop"><div><h1>${esc(f.name)}</h1><div class="dsub"><span>${esc(f.a)}, ${esc(f.c)}, ${f.sc} ${esc(f.z)}</span>${f.m?.r?.[0]?`<span><b>★ ${f.m.r[0]} of 5</b> Medicare overall rating</span>`:''}${(()=>{const R=RV()[f.id]||[];const c=combined(f);return `<span><a class="rvlink" href="#rv">${c?`★ ${c.v.toFixed(1)} combined score · ${c.n.toLocaleString()} reviews`:'Reviews'}</a>${c?.sample?' <span class="chip est">Sample</span>':''}</span>`})()}<span class="chip ${sc}">${f.st==='licensed'||f.st==='certified'?ICON.shield:''}${sl}</span>${f.pr?'<span class="chip good">Price published</span>':''}</div></div>
    <div class="dacts"><a class="btn ghost" href="#contact">${si('chat',18)}Contact</a><label class="cmp" style="margin:0"><input type="checkbox" data-cmp="${esc(f.id)}" ${cmp.includes(f.id)?'checked':''}>Compare</label>${heart(f)}</div></div>
   ${!opn?`<p class="note bad" style="margin-top:16px"><strong>Per official records this facility is ${sl.toLowerCase()}.</strong> Confirm its status with the licensing agency before making plans.</p>`:f.st==='licensed_probation'?`<p class="note est" style="margin-top:16px">The state lists this license as <strong>on probation</strong>. See the official information below.</p>`:''}
   <section class="gal" aria-label="${hasPh(f)?'Photos':'Illustrations'} of ${esc(f.name)}">${[0,1,2,3,4].map(i=>`<button type="button" class="g${i} ${i?'gx':''}" data-g="${i}" aria-label="Open image ${i+1} of 5: ${hasPh(f,i)?'photo':cap[i]}">${art(f,i)}</button>`).join('')}
@@ -3531,8 +3534,21 @@ function plCard(f){return `<div class="card plc" id="plid"><div class="plc-h"><s
   <div class="plc-a"><button class="btn pri" type="button" data-plclaim="${esc(f.id)}">Work here? Claim with this ID</button><a class="btn ghost" href="#list-your-community">What providers get</a></div></div>`}
 
 /* ---------- reviews ---------- */
-const RV=()=>{try{return JSON.parse(localStorage.getItem('pl.reviews')||'{}')}catch(e){return{}}};
-const setRV=v=>{try{localStorage.setItem('pl.reviews',JSON.stringify(v))}catch(e){}};
+let _rv=null;const RV=()=>{if(_rv)return _rv;try{_rv=JSON.parse(localStorage.getItem('pl.reviews')||'{}')}catch(e){_rv={}}return _rv};
+const setRV=v=>{_rv=v;try{localStorage.setItem('pl.reviews',JSON.stringify(v))}catch(e){}};
+/* Sample Google and Yelp numbers, labelled "Sample" wherever they show, until the Google Places and Yelp Fusion
+   accounts are connected. Set SAMPLE_SCORES to false to remove them everywhere. */
+const SAMPLE_SCORES=true;
+const hsh=(s,salt)=>{let h=(2166136261^salt)>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h};
+const r1=x=>Math.round(x*10)/10,clampS=(x,a,b)=>Math.max(a,Math.min(b,x));
+function sampleSrc(f){if(!SAMPLE_SCORES)return null;const a=hsh(f.id,7),b=hsh(f.id,13),c=hsh(f.id,29),size=Math.max(12,f.b||40);
+  const base=3.7+(c%1000)/1000*1.2,g=r1(clampS(base+((a%7)-3)*.06,3.1,5)),y=r1(clampS(base-.15+((b%9)-4)*.09,2.6,5));
+  return {g:{v:g,n:Math.round(8+(a%1000)/1000*Math.min(280,size*2.4))},y:{v:y,n:Math.round(2+(b%1000)/1000*Math.min(48,size*.45))}}}
+function combined(f){const R=RV()[f.id]||[],s=sampleSrc(f);let t=0,n=0;if(s){t+=s.g.v*s.g.n+s.y.v*s.y.n;n+=s.g.n+s.y.n}R.forEach(r=>{t+=r.stars;n++});return n?{v:t/n,n,sample:!!s,pl:R.length}:null}
+const profC=()=>{const t=Date.now();if(!profC.v||t-profC.t>1500){profC.v=PROF();profC.t=t}return profC.v};
+Object.assign(FEAT,{medicare:['Medicare accepted',f=>/Medicare/.test(f.m?.pt||'')],medicaid:['Medicaid accepted',f=>/Medicaid/.test(f.m?.pt||'')||(f.li||[]).some(l=>l.alp>0)],
+  va:['VA Aid & Attendance',f=>['assisted_living','memory_care','skilled_nursing','residential_care'].some(k=>(f.sv||[]).includes(k))],
+  pets:['Pet friendly',f=>!!profC()[f.id]?.pets],r45:['Rating 4.5+',f=>(combined(f)?.v||0)>=4.5],respite:['Respite stays',f=>!!profC()[f.id]?.respite]});
 const LEADS=()=>{try{return JSON.parse(localStorage.getItem('pl.leads')||'{}')}catch(e){return{}}};
 const setLEADS=v=>{try{localStorage.setItem('pl.leads',JSON.stringify(v))}catch(e){}};
 const RCAT=[['care','Care'],['staff','Staff'],['food','Dining'],['act','Activities'],['clean','Cleanliness'],['value','Value']];
@@ -3543,22 +3559,20 @@ function srcLinks(f){const q=encodeURIComponent(`${f.name} ${f.a||''} ${f.c} ${f
   {k:'google',n:'Google',u:`https://www.google.com/maps/search/?api=1&query=${q}`,d:'Star rating and the five most relevant Google reviews, with author attribution.'},
   {k:'yelp',n:'Yelp',u:`https://www.yelp.com/search?find_desc=${encodeURIComponent(f.name)}&find_loc=${encodeURIComponent(f.c+', '+f.sc)}`,d:'Star rating and short review excerpts, linked back to Yelp.'}];
   const cs=f.pr?.via==='caring'?f.pr.src:(f.li||[]).find(l=>l.st==='listed'&&l.url)?.url;if(cs)L.push({k:'caring',n:'Caring.com',u:cs,d:'This community’s Caring.com listing, where families post reviews.'});return L}
-function rvSummary(f){const R=(RV()[f.id]||[]),pa=mean(R.map(r=>r.stars)),cms=f.m?.r?.[0]||0;
-  const parts=[];if(R.length)parts.push([pa,R.length]);const comb=parts.length?parts.reduce((s,[a,n])=>s+a*n,0)/parts.reduce((s,[,n])=>s+n,0):0;
-  return {R,pa,cms,comb,n:R.length}}
-function reviewsSec(f){const {R,pa,cms,comb,n}=rvSummary(f),L=srcLinks(f);
+function rvSummary(f){const R=(RV()[f.id]||[]),pa=mean(R.map(r=>r.stars)),cms=f.m?.r?.[0]||0,c=combined(f);return {R,pa,cms,comb:c?.v||0,tot:c?.n||0,sample:!!c?.sample,n:R.length,s:sampleSrc(f)}}
+function reviewsSec(f){const {R,pa,cms,comb,tot,sample,n,s}=rvSummary(f),L=srcLinks(f);
   const dist=[5,4,3,2,1].map(k=>[k,R.filter(r=>Math.round(r.stars)===k).length]);
   const cat=RCAT.map(([k,l])=>[l,mean(R.map(r=>r.cats?.[k]).filter(Boolean))]).filter(c=>c[1]);
   return `<section id="rv" class="rvs"><div class="rv-top"><div><span class="eyebrow" style="font-size:13px">Reviews</span><h2>What families say</h2><p class="mut" style="margin-top:4px">Reviews from families on Porchlight, the community’s Medicare rating and its reviews on other sites, all in one place.</p></div>
    <button class="btn pri" type="button" data-rvw="${esc(f.id)}">${si('star',18)}Write a review</button></div>
-   <div class="rv-hero"><div class="rv-score"><b>${n?comb.toFixed(1):'—'}</b>${stars(comb,22)}<span class="mut sm">${n?`${n} Porchlight review${n>1?'s':''}`:'No Porchlight reviews yet'}</span></div>
-    <div class="rv-dist">${dist.map(([k,c])=>`<div><span>${k}★</span><i><em style="width:${n?c/n*100:0}%"></em></i><span class="mut">${c}</span></div>`).join('')}</div>
+   <div class="rv-hero"><div class="rv-score"><span class="rv-cl">Combined score${sample?' <span class="chip est">Sample</span>':''}</span><b>${tot?comb.toFixed(1):'—'}</b>${stars(comb,22)}<span class="mut sm">${tot?`${tot.toLocaleString()} reviews across ${sample?'Porchlight, Google &amp; Yelp':'Porchlight'}`:'No reviews yet'}</span></div>
+    <div class="rv-dist"><span class="mut sm b" style="margin-bottom:2px">Porchlight reviews (${n})</span>${dist.map(([k,c])=>`<div><span>${k}★</span><i><em style="width:${n?c/n*100:0}%"></em></i><span class="mut">${c}</span></div>`).join('')}</div>
     <div class="rv-cat">${cat.length?cat.map(([l,v])=>`<div><span>${l}</span>${stars(v,13)}<b>${v.toFixed(1)}</b></div>`).join(''):`<p class="mut sm">Category scores for care, staff, dining, activities, cleanliness and value appear once families review this community.</p>`}</div></div>
    <h3 class="rv-h3">Every review source</h3><div class="rv-src">
     <div class="rvc on"><span class="rvc-n">Porchlight families</span><b>${n?pa.toFixed(1):'—'} <small>(${n})</small></b><span class="mut sm">Written on Porchlight by residents, families and visitors.</span></div>
     ${f.m?`<div class="rvc on off"><span class="rvc-n">Medicare (CMS) rating</span><b>${cms?cms+'.0':'—'} <small>of 5</small></b><span class="mut sm">Overall star rating from inspections, staffing and quality. <a href="#offsec">Details</a></span></div>`:''}
-    ${L.map(s=>`<a class="rvc" href="${esc(s.u)}" target="_blank" rel="noopener nofollow"><span class="rvc-n">${s.n}</span><b class="rvc-go">Read on ${s.n} ↗</b><span class="mut sm">${s.d}</span></a>`).join('')}</div>
-   <p class="sm mut rv-attr">How reviews work: Porchlight reviews are checked before they’re published, and reviewers who toured or contacted the community through Porchlight get a “Verified” badge. Medicare ratings come from CMS Care Compare. Google, Yelp and Caring.com reviews stay credited to their source and link back to it. In this preview they open on the source site.</p>
+    ${L.map(x=>{const v=s&&(x.k==='google'?s.g:x.k==='yelp'?s.y:null);return `<a class="rvc" href="${esc(x.u)}" target="_blank" rel="noopener nofollow"><span class="rvc-n">${x.n}${v?' <span class="chip est" style="font-size:11px;padding:1px 7px;letter-spacing:0">Sample</span>':''}</span>${v?`<b>${v.v.toFixed(1)} <small>(${v.n})</small></b>`:''}<b class="rvc-go">Read on ${x.n} ↗</b><span class="mut sm">${x.d}</span></a>`}).join('')}</div>
+   <p class="sm mut rv-attr">How reviews work: Porchlight reviews are checked before they’re published, and reviewers who toured or contacted the community through Porchlight get a “Verified” badge. Medicare ratings come from CMS Care Compare. Google, Yelp and Caring.com reviews stay credited to their source and link back to it. In this preview the Google and Yelp numbers are samples, marked “Sample”, until those accounts are connected; the links open the real pages.</p>
    <div class="rv-bar"><div class="seg3" role="group" aria-label="Filter reviews">${[['all','All'],['family','Families'],['resident','Residents'],['toured','Toured']].map(([k,l],i)=>`<button type="button" data-rvf="${k}" aria-pressed="${i===0}">${l}</button>`).join('')}</div>
     <label class="rv-sort">Sort <select id="rvS"><option value="new">Newest</option><option value="hi">Highest rated</option><option value="lo">Lowest rated</option></select></label></div>
    <ul class="rv-list" id="rvl" data-f="${esc(f.id)}">${rvItems(f,'all','new')}</ul>${PREVIEW_RV}</section>`}
@@ -3694,9 +3708,10 @@ function manageView(f){
   if(T==='profile'){
     $('#mtp').innerHTML=`<form class="panel" id="pfF" novalidate style="display:grid;gap:14px;max-width:760px">
      <div class="fld"><label for="pfD">Description</label><textarea id="pfD" rows="7" maxlength="8000" placeholder="Describe daily life, care approach and what makes your community distinctive.">${esc(p.desc||'')}</textarea></div>
+     <fieldset class="fld" style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Services families can filter by</legend><label class="ck"><input type="checkbox" id="pfPets" ${p.pets?'checked':''}> Pet friendly</label><label class="ck"><input type="checkbox" id="pfResp" ${p.respite?'checked':''}> Respite (short) stays</label></fieldset>
      <div class="g2"><div class="fld"><label for="pfW">Website</label><input id="pfW" type="url" value="${esc(p.web||'')}" placeholder="https://"></div><div class="fld"><label for="pfP">Phone for families</label><input id="pfP" type="tel" value="${esc(p.phone||f.p||'')}"></div></div>
      <button class="btn pri" style="justify-self:start">Save profile</button></form>`;
-    $('#pfF').onsubmit=e=>{e.preventDefault();const all=PROF();all[f.id]={...p,desc:$('#pfD').value.trim(),web:$('#pfW').value.trim(),phone:$('#pfP').value.trim()};setPROF(all);toast('Profile saved in this browser.')};return}
+    $('#pfF').onsubmit=e=>{e.preventDefault();const all=PROF();all[f.id]={...p,desc:$('#pfD').value.trim(),web:$('#pfW').value.trim(),phone:$('#pfP').value.trim(),pets:$('#pfPets').checked,respite:$('#pfResp').checked};setPROF(all);toast('Profile saved in this browser.')};return}
   $('#mtp').innerHTML=`<div class="panel" style="display:grid;gap:16px">
     <h2 style="font-size:24px">Add photos</h2>
     <div class="drop" id="drop">${si('image',30)}<p><b>Drag photos here</b> or</p><button type="button" class="btn" id="pick">Choose photos</button><input type="file" id="pf" accept="image/jpeg,image/png,image/webp" multiple hidden><p class="hint">JPEG, PNG or WebP · up to 20 at a time</p></div>
