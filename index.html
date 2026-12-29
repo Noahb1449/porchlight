@@ -1161,6 +1161,44 @@ h3{font-weight:700;letter-spacing:-.01em}
 }
 @media(max-width:980px) and (min-width:761px){.gch{flex-wrap:wrap}}
 @media(max-width:760px){.gch{flex-direction:column;align-items:stretch;gap:6px;margin-inline:0;padding-inline:0;overflow:visible}.gch-l{overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.gch-l::-webkit-scrollbar{display:none}.gch-r{font-size:13.5px;justify-content:space-between}}
+
+/* ---- results page laid out like the SeniorsScape notebook concept ---- */
+.nbh{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 28px;display:grid;gap:18px}
+.nbh h1{font-size:clamp(22px,2.2vw,28px);line-height:1.2;margin:0}
+.nbh-t p{margin:4px 0 0;font-size:15px}
+.nbh-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nbh-tools>label{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.nbh-tools select{height:44px;min-height:44px;width:auto;min-width:200px;border:1px solid var(--line2)!important;border-radius:9px;background-color:var(--card)!important;font-size:15.5px;padding:0 36px 0 14px}
+.vseg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--sunk)}
+.vseg button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;border-radius:8px;padding:8px 14px;font:500 15px/1 inherit;font-family:inherit;color:var(--mut);cursor:pointer}
+.vseg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.nbh-tools #fopen{margin-left:auto;height:44px;min-height:44px;border-radius:9px;font-size:15px}
+.rlay{padding-top:20px}
+@media(min-width:1101px){.rlay.withmap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.rlay .map{top:250px}.rlay.maponly .map{height:calc(100vh - 250px)}}
+.rlay.withmap.maponly{grid-template-columns:minmax(0,1fr)}.rlay.maponly>div:first-child{display:none}
+.rlay .map{border-radius:18px;border:1px solid var(--line)}
+.cards.nbl{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px}
+.lc.nbc{flex-direction:row;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;overflow:hidden}
+.lc.nbc:hover{transform:none;box-shadow:0 8px 24px rgb(0 0 0/.07)}
+.lc.nbc .lc-m{flex:0 0 220px;width:220px;aspect-ratio:auto;min-height:190px;align-self:stretch;border-radius:12px}
+.nb-b{flex:1;min-width:0;display:grid;gap:10px;align-content:start;padding:4px 6px 2px 0}
+.nb-top{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.nb-top h3{font-size:20px;line-height:1.25;margin:0}.nb-top h3 a{color:var(--ink);text-decoration:none}.nb-top h3 a:hover{text-decoration:underline}
+.nb-sub{margin:3px 0 0;color:var(--mut);font-size:15px}
+.nb-p{text-align:right;flex:none;display:grid;line-height:1.2}.nb-p b{font-size:19px;font-weight:700;white-space:nowrap}.nb-p b.np,.nb-p b.est{font-size:15.5px;font-weight:600}.nb-p small{color:var(--mut);font-size:13px}
+.nb-r{display:flex;align-items:center;gap:6px;margin:0;font-size:15px}.nb-r .nb-s{color:#E8A317;font-size:17px;line-height:1}.nb-r b{font-weight:700}.nb-r span{color:var(--mut)}
+.nb-tags{display:flex;flex-wrap:wrap;gap:6px}
+.nt{font-size:13.5px;font-weight:500;padding:4px 11px;border-radius:99px;background:var(--sunk);border:1px solid var(--line);color:var(--ink)}
+.nt-c{background:color-mix(in srgb,var(--primary) 9%,var(--card));border-color:color-mix(in srgb,var(--primary) 18%,transparent);color:color-mix(in srgb,var(--primary) 80%,var(--ink))}
+.nt-f{background:color-mix(in srgb,#2E8B57 10%,var(--card));border-color:color-mix(in srgb,#2E8B57 22%,transparent);color:color-mix(in srgb,#2E8B57 75%,var(--ink))}
+.nb-a{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.nb-a .btn{min-height:40px;padding:6px 14px;border-radius:9px;font-size:14.5px;gap:6px}
+.cmpb{cursor:pointer}.cmpb input{width:16px;height:16px;margin:0 2px 0 0;accent-color:var(--ink)}
+@media(max-width:1100px){.nbh-tools #fopen{margin-left:0}}
+@media(max-width:640px){.nbh{padding:18px}.nbh-tools select{min-width:0;flex:1}.vseg{order:3}.lc.nbc{flex-direction:column;padding:12px}.lc.nbc .lc-m{flex:none;width:100%;min-height:0;aspect-ratio:16/10}.nb-top{flex-direction:column;gap:4px}.nb-p{text-align:left;display:flex;gap:6px;align-items:baseline}}
+
+.nb-r .rv-sample{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--sunk);border:1px solid var(--line2);color:var(--mut)}
+@media(min-width:1101px){body.nomap .mapfab{display:none!important}}
 </style>
 </head>
 <body>
@@ -2574,7 +2612,7 @@ const ICON={
 let F=[],byId={},cities={},saved=store('pl.saved'),cmp=store('pl.cmp').slice(0,3),user=store('pl.user',undefined,null);
 const NEAREST=12,PMAX=12000,PSTEP=250,PER=18;
 const FRESH={q:'',care:[],kw:'',pmin:0,pmax:PMAX,useEst:true,onlyPriced:false,feat:[],inactive:false,sort:'',radius:15,page:1};
-let S={...FRESH},UI={layout:store('pl.layout',undefined,'grid'),map:store('pl.map',undefined,true)};
+let S={...FRESH},UI={layout:store('pl.layout',undefined,'grid'),map:store('pl.map',undefined,true),view:store('pl.view',undefined,'split')};
 let view={cx:0,cy:0,k:1},sel=null;
 
 /* ---------- map projection (equirectangular at 38°N; lower 48 fill the default view) ---------- */
@@ -2843,6 +2881,19 @@ function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2800)}
 function badges(){const b=$('#savedN');b.hidden=!saved.length;b.textContent=saved.length}
 function heart(f){const on=saved.includes(f.id);return `<button class="heart" data-save="${esc(f.id)}" aria-pressed="${on}" aria-label="${on?'Remove':'Save'} ${esc(f.name)}${on?' from saved':''}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.4-4.5-9.3-9C1.3 7.8 3.6 4.5 7.1 4.5c2 0 3.5 1 4.9 2.8 1.4-1.8 2.9-2.8 4.9-2.8 3.5 0 5.8 3.3 4.4 7-1.9 4.5-9.3 9-9.3 9z" fill="${on?'#E0364B':'none'}" stroke="${on?'#E0364B':'#1B2733'}" stroke-width="1.9"/></svg></button>`}
+function ncard(f){
+  const id=esc(f.id),c=combined(f),r=f.m?.r?.[0],nPh=5;
+  const m=f.pr&&!f.pr.m?(f.pr.txt||'').match(/\$[\d,]+/):null;
+  const price=f.pr?.m?`<b>from ${money(f.pr.m)}</b><small>per month</small>`:f.pr?`<b>${esc(m?m[0]:'Price published')}</b><small>as published</small>`:f.est?`<b class="est">Est. ${f.est.k==='nh'?money(f.est.dlo)+'–'+money(f.est.dhi):money(f.est.lo)+'–'+money(f.est.hi)}</b><small>${f.est.k==='nh'?'per day':'per month'} · estimate</small>`:`<b class="np">Contact for pricing</b>`;
+  const sub=[`${esc(f.c)}, ${f.sc}`,f.dist!=null?(f.ap?'about '+f.dist.toFixed(0)+' mi (ZIP area)':f.dist.toFixed(1)+' mi'):null,f.b?`${f.b} ${f.st==='certified'?'certified':'licensed'} beds`:null].filter(Boolean).join(' · ');
+  const rate=c?`<p class="nb-r"><span class="nb-s">★</span><b>${c.v.toFixed(1)}</b><span>(${c.sample?'sample combined score':c.n+' reviews · combined'})</span>${c.sample?'<span class="rv-sample">Sample</span>':''}</p>`:r?`<p class="nb-r"><span class="nb-s">★</span><b>${r}</b><span>(Medicare star rating)</span></p>`:'';
+  const tags=[...(f.sv||[]).map(k=>[SV[k],'c']),...[['medicaid','Medicaid accepted'],['va','VA accepted'],['pets','Pets OK'],['respite','Respite stays']].filter(([k])=>FEAT[k]&&FEAT[k][1](f)).map(([,l])=>[l,'f']),f.sb?['Memory care unit','c']:null,f.pr?['Price published','g']:null,f.st==='licensed'?['State licensed','g']:f.st==='certified'?['Medicare certified','g']:null].filter(Boolean).slice(0,7);
+  return `<li class="lc nbc" id="c-${id}"><div class="lc-m"><div class="car" data-car="${id}"><div class="car-t">${Array.from({length:nPh},(_,k)=>`<div class="car-s" data-k="${k}">${k?'':art(f,0)+ill(f,0)}</div>`).join('')}</div>
+   <button class="car-b prv" type="button" aria-label="Previous photo of ${esc(f.name)}" hidden>${si('chev',16,2.4)}</button><button class="car-b nxt" type="button" aria-label="Next photo of ${esc(f.name)}">${si('chev',16,2.4)}</button>
+   <div class="car-d" aria-hidden="true">${Array.from({length:nPh},(_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div></div>${heart(f)}</div>
+  <div class="nb-b"><div class="nb-top"><div><h3><a href="#f-${id}">${esc(f.name)}</a></h3><p class="nb-sub">${sub}</p></div><div class="nb-p">${price}</div></div>
+   ${rate}<div class="nb-tags">${tags.map(([l,k])=>`<span class="nt nt-${k}">${esc(l)}</span>`).join('')}</div>
+   <div class="nb-a"><a class="btn dark" href="#f-${id}">View pricing &amp; reviews</a>${f.p?`<a class="btn" href="tel:${esc(f.p.replace(/[^\d]/g,''))}">${si('phone',16)}<span>${esc(f.p)}</span></a>`:''}<label class="btn cmpb"><input type="checkbox" data-cmp="${id}" ${cmp.includes(f.id)?'checked':''}>Compare</label></div></div></li>`}
 function card(f){
   const id=esc(f.id),svc=(f.sv||[]).map(s=>SV[s]).join(' · ')||esc(f.t);
   const flag=f.pr?'<span class="chip flag">Price published</span>':f.sb?'<span class="chip flag">Memory care unit</span>':'';
@@ -2889,13 +2940,14 @@ const gIco=k=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" strok
 function gCount(){let n=0;try{n=search().rows.length}catch(e){return ''}return `${n.toLocaleString()} ${n===1?'community matches':'communities match'}`}
 const FNOTE={va:'VA Aid & Attendance is paid to the veteran or surviving spouse and can go toward any licensed assisted living, memory care or nursing home, so this shows licensed care communities. Ask each one how they work with VA benefits.',pets:'Pet policies come from communities themselves. In this preview, only communities that marked “Pet friendly” in their profile show up.',respite:'Respite stays come from communities themselves. In this preview, only communities that marked “Respite stays” in their profile show up.',r45:'Uses the combined score. Google and Yelp numbers are samples until those accounts are connected.'};
 function featNote(){const ks=S.feat.filter(k=>FNOTE[k]);const rl=$('.rlay');if(!ks.length||!rl)return;const n=document.createElement('div');n.className='wrap';n.innerHTML=ks.map(k=>`<p class="note fnote"><b>${esc(FEAT[k][0])}:</b> ${FNOTE[k]}</p>`).join('');rl.parentElement.before(n)}
-function gbarRender(h){const g=$('#gbar');if(!g)return;if(h==='search'){g.innerHTML='';g.hidden=true;document.body.classList.remove('has-gbar');featNote();return}
+function gbarRender(h){const g=$('#gbar');if(!g)return;
   g.hidden=false;document.body.classList.add('has-gbar');const nh=$('#nav')?.offsetHeight;if(nh)g.style.top=nh+'px';const on=S.care.length||S.feat.length||S.q||S.pmin>0||S.pmax<PMAX;
   g.innerHTML=`<div class="wrap gbar-in">${searchForm('bar')}<div class="gch" role="group" aria-label="Quick filters"><div class="gch-l">${GCH.map(([k,l])=>`<button type="button" class="gc" data-gch="${k}" aria-pressed="${S.feat.includes(k)}">${gIco(k)}<span>${l}</span></button>`).join('')}</div><div class="gch-r"><span class="gcount" id="gCount" aria-live="polite">${gCount()}</span><button type="button" class="gc-r" id="gReset" ${on?'':'hidden'}>Reset filters</button></div></div></div>`;
   bindSearch();
   const gUpd=()=>{$('#gCount',g).textContent=gCount();$('#gReset',g).hidden=!(S.care.length||S.feat.length||S.q||S.pmin>0||S.pmax<PMAX)};
-  $$('[data-gch]',g).forEach(b=>b.onclick=()=>{const k=b.dataset.gch;S={...S,feat:S.feat.includes(k)?S.feat.filter(x=>x!==k):[...S.feat,k],page:1};b.setAttribute('aria-pressed',S.feat.includes(k));gUpd()});
-  const r=$('#gReset',g);if(r)r.onclick=()=>{S={...FRESH};gbarRender(h)}}
+  $$('[data-gch]',g).forEach(b=>b.onclick=()=>{const k=b.dataset.gch;S={...S,feat:S.feat.includes(k)?S.feat.filter(x=>x!==k):[...S.feat,k],page:1};b.setAttribute('aria-pressed',S.feat.includes(k));gUpd();if(location.hash==='#search'){syncCats();refresh()}});
+  const r=$('#gReset',g);if(r)r.onclick=()=>{S={...FRESH};if(location.hash==='#search')results();gbarRender(h)}}
+function gSync(){const g=$('#gbar');if(!g||g.hidden)return;$$('[data-gch]',g).forEach(b=>b.setAttribute('aria-pressed',S.feat.includes(b.dataset.gch)));const c=$('#gCount',g);if(c)c.textContent=gCount();const r=$('#gReset',g);if(r)r.hidden=!(S.care.length||S.feat.length||S.q||S.pmin>0||S.pmax<PMAX)}
 
 /* ---------- search form + address drop-down ---------- */
 const BUD=[['0-'+PMAX,'Any budget'],['0-3000','Under $3,000/mo'],['3000-5000','$3,000–$5,000/mo'],['5000-7000','$5,000–$7,000/mo'],['7000-'+PMAX,'$7,000+/mo']];
@@ -3192,12 +3244,8 @@ function catOn(k){if(k==='all')return !S.care.length&&!S.feat.length;const [t,v]
 function syncCats(){$$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',catOn(b.dataset.cat)));$$('[data-c]').forEach(c=>c.checked=S.care.includes(c.dataset.c));$$('[data-ft]').forEach(c=>c.checked=S.feat.includes(c.dataset.ft))}
 function results(){
   const cnt=k=>F.filter(f=>f.op&&(f.sv||[]).includes(k)).length;
-  app.innerHTML=`<section class="rbar"><div class="wrap"><div class="rbar-in">${searchForm('compact')}
-    <div class="rtools"><button class="btn" id="fopen" type="button">${ICON.filter}Filters<span class="badge" id="fcount" hidden></span></button>
-     <label class="sr-only" for="sort">Sort by</label><select id="sort">${SORTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
-     <button class="btn" id="maptg" type="button" aria-pressed="${UI.map}">${ICON.map}<span>${UI.map?'Hide map':'Show map'}</span></button></div></div>
-   <div class="catbar" role="group" aria-label="Quick filters">${CATS.map(([k,l,i])=>`<button type="button" data-cat="${k}" aria-pressed="${catOn(k)}">${si(i,24,1.6)}<span>${l}</span></button>`).join('')}</div></div></section>
-  <aside class="flt" id="flt" aria-label="Filters" tabindex="-1"><div class="flt-h"><h2>Filters</h2><button class="icon-btn" id="fclose" type="button" aria-label="Close filters">✕</button></div>
+  const vw=UI.map?(UI.view==='map'?'map':'split'):'list';
+  app.innerHTML=`  <aside class="flt" id="flt" aria-label="Filters" tabindex="-1"><div class="flt-h"><h2>Filters</h2><button class="icon-btn" id="fclose" type="button" aria-label="Close filters">✕</button></div>
     <fieldset><legend><label for="kw">Community name</label></legend><input id="kw" type="search" placeholder="e.g. Brookdale" value="${esc(S.kw)}" autocomplete="off"></fieldset>
     <fieldset><legend>Monthly price</legend><div class="pr-out" id="prout" aria-live="polite"></div>
      <div class="dual"><div class="dual-track"><div class="dual-fill" id="pfill"></div></div><input type="range" id="pmin" min="0" max="${PMAX}" step="${PSTEP}" value="${S.pmin}" aria-label="Minimum monthly price"><input type="range" id="pmax" min="0" max="${PMAX}" step="${PSTEP}" value="${S.pmax}" aria-label="Maximum monthly price"></div>
@@ -3211,13 +3259,15 @@ function results(){
     <fieldset><legend>License status</legend><label class="ck"><input type="checkbox" id="ina" ${S.inactive?'checked':''}>Include inactive and closed</label></fieldset>
     <div class="flt-f"><button class="btn" id="clr" type="button">Clear all</button><button class="btn dark" id="fdone" type="button">Show results</button></div>
    </aside><div class="scrim" id="scrim"></div>
-  <div class="wrap"><div class="rlay ${UI.map?'withmap':''}" id="rlay"><div>
-    <div class="rhead"><div><h1 id="rh">Senior living across the U.S.</h1><p class="mut" id="rsub" aria-live="polite"></p></div></div>
+  <div class="wrap"><div class="nbh"><div class="nbh-t"><h1 id="rh">Senior living across the U.S.</h1><p class="mut" id="rsub" aria-live="polite"></p></div>
+    <div class="nbh-tools"><label for="sort">Sort</label><select id="sort">${SORTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
+     <div class="vseg" role="group" aria-label="View"><button type="button" data-view="split" aria-pressed="${vw==='split'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15"/></svg><span>Split</span></button><button type="button" data-view="list" aria-pressed="${vw==='list'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>List</span></button><button type="button" data-view="map" aria-pressed="${vw==='map'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Map</span></button></div>
+     <button class="btn" id="fopen" type="button">${ICON.filter}<span>More filters</span><span class="badge" id="fcount" hidden></span></button></div></div>
+   <div class="rlay ${vw!=='list'?'withmap':''} ${vw==='map'?'maponly':''}" id="rlay"><div><div id="fnotes"></div>
     <div class="chips" id="chips"></div><div class="notes" id="notes"></div>
-    <ol class="cards grid" id="list" style="margin-top:22px"></ol><nav class="pager" id="pager" aria-label="Result pages"></nav></div>
+    <ol class="cards nbl" id="list"></ol><nav class="pager" id="pager" aria-label="Result pages"></nav></div>
    <div class="map" id="map" ${UI.map?'':'hidden'}></div></div></div>
   <button class="mapfab" id="mapfab" type="button">${ICON.map}<span>${UI.map?'Show list':'Show map'}</span></button>`;
-  bindSearch();
   const re=()=>{S.page=1;syncCats();refresh()};
   let kt;$('#kw').oninput=e=>{clearTimeout(kt);kt=setTimeout(()=>{S.kw=e.target.value.trim();re()},150)};
   const pmin=$('#pmin'),pmax=$('#pmax');let pt;
@@ -3232,8 +3282,9 @@ function results(){
   $('#rad').onchange=e=>{S.radius=+e.target.value;re()};$('#ina').onchange=e=>{S.inactive=e.target.checked;re()};
   $('#sort').onchange=e=>{S.sort=e.target.value;refresh()};
   $('#clr').onclick=()=>{S={...FRESH,q:S.q};results()};
-  const setMap=on=>{UI.map=on;store('pl.map',on);document.body.classList.toggle('nomap',!on);$('#map').hidden=!on;$('#rlay').classList.toggle('withmap',on);$('#maptg').setAttribute('aria-pressed',on);$('#maptg span').textContent=on?'Hide map':'Show map';$('#mapfab span').textContent=on?'Show list':'Show map';if(on)refresh()};
-  $('#maptg').onclick=()=>setMap(!UI.map);document.body.classList.toggle('nomap',!UI.map);
+  const setView=v=>{UI.view=v;store('pl.view',v);const on=v!=='list';UI.map=on;store('pl.map',on);document.body.classList.toggle('nomap',!on);$('#map').hidden=!on;const rl=$('#rlay');rl.classList.toggle('withmap',on);rl.classList.toggle('maponly',v==='map');$$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));$('#mapfab span').textContent=on?'Show list':'Show map';if(on)refresh()};
+  const setMap=on=>setView(on?(UI.view==='map'?'map':'split'):'list');
+  $$('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));document.body.classList.toggle('nomap',!UI.map);
   $('#mapfab').onclick=()=>{setMap(!UI.map);window.scrollTo({top:0,behavior:'smooth'})};
   const fl=$('#flt'),sc=$('#scrim'),openF=o=>{fl.classList.toggle('open',o);sc.classList.toggle('on',o);document.body.style.overflow=o?'hidden':'';if(o)$('#fclose').focus();else $('#fopen').focus()};
   $('#fopen').onclick=()=>openF(true);$('#fclose').onclick=$('#fdone').onclick=sc.onclick=()=>openF(false);
@@ -3266,9 +3317,10 @@ function refresh(){
   const scs=[...new Set(rows.slice(0,200).map(f=>f.sc))].filter(c=>!FULL.has(c));if(loc?.kind==='state'?!FULL.has(loc.sc):scs.length&&rows.length)N.push(`<p class="note">${loc?.kind==='state'?'In '+esc(loc.name)+', this':'In '+scs.slice(0,3).map(stName).join(', ')+(scs.length>3?' and other states':'')+', this'} preview lists Medicare-certified nursing homes only, from the federal CMS file. Assisted living there comes from each state’s own records, which are being added state by state.</p>`);
   if(rows.some(f=>f.dist!=null&&f.ap))N.push(`<p class="hint">Some homes come from state lists without map coordinates; they are placed at their ZIP code’s center, so their distance is approximate.</p>`);
   if(rows.some(f=>f.dist!=null))N.push(`<p class="hint">Miles are straight-line. Drive times are estimates; the full site uses real driving directions.</p>`);
-  $('#notes').innerHTML=N.join('');
+  $('#notes').innerHTML=N.join('');if($('#fnotes'))$('#fnotes').innerHTML=S.feat.filter(k=>FNOTE[k]).map(k=>`<p class="note fnote"><b>${esc(FEAT[k][0])}:</b> ${FNOTE[k]}</p>`).join('');
+  if(S.care.length===1){const cl=SV[S.care[0]];$('#rh').textContent=$('#rh').textContent.replace(/^Senior living/,cl+' options').replace(/^Communities closest/,cl+' closest')}gSync();
   // list
-  $('#list').innerHTML=pg.map(card).join('')||`<li class="card empty" style="grid-column:1/-1"><svg viewBox="0 0 140 100" aria-hidden="true"><circle cx="58" cy="44" r="30" fill="none" stroke="var(--line2)" stroke-width="8"/><path d="m80 66 26 26" stroke="var(--line2)" stroke-width="10" stroke-linecap="round"/><path d="M46 44h24" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/></svg><h2 style="font-size:22px">No communities match</h2><p class="mut">${S.q&&!loc?`We couldn’t find a city, county, ZIP or community called “${esc(S.q)}”. Check the spelling or try a nearby city.`:'Try widening the price range, a larger distance or fewer filters.'}</p><button class="btn pri" id="clr3" type="button">Clear all filters</button></li>`;
+  $('#list').innerHTML=pg.map(ncard).join('')||`<li class="card empty" style="grid-column:1/-1"><svg viewBox="0 0 140 100" aria-hidden="true"><circle cx="58" cy="44" r="30" fill="none" stroke="var(--line2)" stroke-width="8"/><path d="m80 66 26 26" stroke="var(--line2)" stroke-width="10" stroke-linecap="round"/><path d="M46 44h24" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/></svg><h2 style="font-size:22px">No communities match</h2><p class="mut">${S.q&&!loc?`We couldn’t find a city, county, ZIP or community called “${esc(S.q)}”. Check the spelling or try a nearby city.`:'Try widening the price range, a larger distance or fewer filters.'}</p><button class="btn pri" id="clr3" type="button">Clear all filters</button></li>`;
   if($('#clr3'))$('#clr3').onclick=()=>{S={...FRESH,q:S.q};results()};
   // pager
   const P=[];if(pages>1){const win=[...new Set([1,S.page-1,S.page,S.page+1,pages])].filter(p=>p>=1&&p<=pages).sort((a,b)=>a-b);
