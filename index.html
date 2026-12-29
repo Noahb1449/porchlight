@@ -1078,6 +1078,22 @@ a.rvc:hover{border-color:var(--line2);box-shadow:0 6px 20px -12px rgba(0,0,0,.25
 @media(max-width:560px){.plc{grid-template-columns:1fr}.plc-q{flex-direction:row!important;text-align:left}.pvh-card{gap:14px;padding:18px}.pvh-id b{font-size:21px}.pvh-card .qr{width:84px;height:84px}.pv-feat,.pv-steps{grid-template-columns:1fr}.rv-cats{grid-template-columns:1fr 1fr}.idc{flex-direction:column-reverse;align-items:flex-start}.pvri{flex-wrap:wrap}.pvri-a{justify-content:flex-start}.pvs b{font-size:26px}}
 
 .plid-box{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--sunk);margin-bottom:14px}
+
+.gbar{position:sticky;top:76px;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.gbar[hidden]{display:none}
+.gbar-in{display:grid;gap:10px;padding-block:12px 10px}
+.sf.compact.gsf{max-width:980px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;margin:0 auto;width:100%}
+.sf.compact.gsf .fld:nth-child(2){border-right:1px solid var(--line)}
+.sf.compact.gsf .fld:nth-child(3){border-right:0}
+.gch{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gc{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 13px;font:600 13.5px/1.3 inherit;font-family:inherit;cursor:pointer}
+.gc:hover{border-color:var(--ink)}
+.gc[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gc-r{background:none;border:0;color:var(--primary);font:600 13.5px inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body.has-gbar .side{top:196px}
+body.has-gbar .rvs,body.has-gbar .plc,body.has-gbar [id]{scroll-margin-top:200px}
+@media(max-width:760px){.gbar{top:68px}.gbar-in{padding-block:8px;gap:8px}.gbar .sf.compact.gsf{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;border-radius:99px!important;padding:4px 4px 4px 0!important;margin:0!important}.gbar .sf.compact.gsf .fld:first-child{padding:4px 14px!important;grid-column:auto!important;min-width:0}.gbar .sf.compact.gsf label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.gbar .sf.compact.gsf input{min-height:36px!important;font-size:16px!important}.gbar .sf.compact.gsf .btn{grid-column:auto!important;margin:0!important;min-height:44px!important;padding-inline:16px!important;font-size:15px!important}.sf.compact.gsf .fld:nth-child(2),.sf.compact.gsf .fld:nth-child(3){display:none}.sf.compact.gsf .fld:first-child{border-right:0}
+ .gch{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.gch::-webkit-scrollbar{display:none}.gc{white-space:nowrap;flex:none}}
 </style>
 </head>
 <body>
@@ -1128,6 +1144,7 @@ a.rvc:hover{border-color:var(--line2);box-shadow:0 6px 20px -12px rgba(0,0,0,.25
   <a class="icon-btn sv" href="#saved" aria-label="Saved communities"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.5s-7.4-4.5-9.3-9C1.3 7.8 3.6 4.5 7.1 4.5c2 0 3.5 1 4.9 2.8 1.4-1.8 2.9-2.8 4.9-2.8 3.5 0 5.8 3.3 4.4 7-1.9 4.5-9.3 9-9.3 9z"/></svg><span class="badge" id="savedN" hidden></span></a>
   <span id="acct"></span><button class="icon-btn burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></header>
+<div class="gbar" id="gbar" aria-label="Search communities"></div>
 
 <main id="app" tabindex="-1">
  <section class="hero"><div class="wrap"><div class="sk" style="height:56px;width:min(560px,90%);opacity:.25"></div><div class="sk" style="height:22px;width:min(420px,80%);margin-top:18px;opacity:.2"></div><div class="sk" style="height:76px;margin-top:32px;border-radius:14px;opacity:.25"></div></div></section>
@@ -2753,7 +2770,7 @@ function route(){
   else if(h.startsWith('manage-'))manageView(byId[h.slice(7)]);
   else if(h.startsWith('guide-'))guide(h.slice(6));
   else ({search:results,community:communityView,compare,saved:savedView,about,'about-estimates':about,'about-compare':about,paying,'paying-va':paying,'paying-medicaid':paying,'paying-ltc':paying,'paying-home':paying,counties,'contact-us':contactPage,guides:guidesIndex,'list-your-community':listYour,privacy:()=>legal('privacy'),terms:()=>legal('terms'),'photo-credits':credits}[h]||home)();
-  tray();reveal();if(h!=='about-estimates'&&h!=='about-compare'&&!/^paying-/.test(h))window.scrollTo(0,0);
+  gbarRender(h);tray();reveal();if(h!=='about-estimates'&&h!=='about-compare'&&!/^paying-/.test(h))window.scrollTo(0,0);
 }
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2800)}
@@ -2796,12 +2813,23 @@ function bindCards(root=app){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-q],[data-care],[data-feat]');if(!a||a.closest('.acp'))return;if(!a.matches('a,button'))return;e.preventDefault();S={...FRESH,q:a.dataset.q||'',care:a.dataset.care?[a.dataset.care]:[],feat:a.dataset.feat?[a.dataset.feat]:[]};go('search')});
 
+
+window.addEventListener('resize',()=>{const g=$('#gbar'),nh=$('#nav')?.offsetHeight;if(g&&nh)g.style.top=nh+'px'},{passive:true});
+/* ---------- search bar shown on every page (the results page has its own in the same place) ---------- */
+const GCH=[['published','Price published'],['secured','Memory care unit'],['ccrc','Continuing care'],['clean','No disciplinary actions'],['small','Small homes']];
+function gbarRender(h){const g=$('#gbar');if(!g)return;if(h==='search'){g.innerHTML='';g.hidden=true;document.body.classList.remove('has-gbar');return}
+  g.hidden=false;document.body.classList.add('has-gbar');const nh=$('#nav')?.offsetHeight;if(nh)g.style.top=nh+'px';const on=S.care.length||S.feat.length||S.q||S.pmin>0||S.pmax<PMAX;
+  g.innerHTML=`<div class="wrap gbar-in">${searchForm('bar')}<div class="gch" role="group" aria-label="Quick filters">${GCH.map(([k,l])=>`<button type="button" class="gc" data-gch="${k}" aria-pressed="${S.feat.includes(k)}">${l}</button>`).join('')}${on?'<button type="button" class="gc-r" id="gReset">Reset filters</button>':''}</div></div>`;
+  bindSearch();
+  $$('[data-gch]',g).forEach(b=>b.onclick=()=>{const k=b.dataset.gch;S={...S,feat:S.feat.includes(k)?S.feat.filter(x=>x!==k):[...S.feat,k],page:1};go('search')});
+  const r=$('#gReset',g);if(r)r.onclick=()=>{S={...FRESH};gbarRender(h)}}
+
 /* ---------- search form + address drop-down ---------- */
 const BUD=[['0-'+PMAX,'Any budget'],['0-3000','Under $3,000/mo'],['3000-5000','$3,000–$5,000/mo'],['5000-7000','$5,000–$7,000/mo'],['7000-'+PMAX,'$7,000+/mo']];
-function searchForm(mode){const hero=mode==='hero';return `<form class="sf ${hero?'':'compact'}" id="sf" role="search" novalidate>
+function searchForm(mode){const hero=mode==='hero',bar=mode==='bar';return `<form class="sf ${hero?'':'compact'} ${bar?'gsf':''}" id="sf" role="search" novalidate>
  <div class="fld ac wide"><label for="q">Location</label><input id="q" type="text" value="${esc(S.q)}" placeholder="Address, ZIP code, city or community" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acl"><div class="acp" id="acp" hidden><ul id="acl" role="listbox" aria-label="Location suggestions"></ul><p class="acn">Pick your town and ZIP. The full site suggests verified street addresses.</p></div><p class="sr-only" id="acs" role="status" aria-live="polite"></p></div>
  <div class="fld"><label for="care">Care type</label><select id="care"><option value="">All care types</option>${Object.entries(SV).map(([k,v])=>`<option value="${k}" ${S.care.length===1&&S.care[0]===k?'selected':''}>${v}</option>`).join('')}</select></div>
- ${hero?`<div class="fld"><label for="bud">Budget</label><select id="bud">${BUD.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>`:''}
+ ${hero||bar?`<div class="fld"><label for="bud">${bar?'Monthly budget':'Budget'}</label><select id="bud">${BUD.map(([v,l])=>`<option value="${v}" ${v===(S.pmin||0)+'-'+S.pmax?'selected':''}>${l}</option>`).join('')}</select></div>`:''}
  <button class="btn pri">${ICON.search}<span>Search</span></button></form>`}
 
 /* Forms keep working even where the page runs in a sandbox that blocks real form submission
