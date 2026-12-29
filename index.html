@@ -1209,6 +1209,7 @@ h3{font-weight:700;letter-spacing:-.01em}
 @media(min-width:1101px){#menu>a.nl[href="#search"]{display:none}}
 @media(max-width:420px){.navr .btn{padding-inline:13px;font-size:14px;min-height:40px}.navin{gap:8px}}
 #app>.band:first-child{padding-top:clamp(36px,4vw,56px)}
+.nb-ey{font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:0 0 10px}.nb-h{font-size:clamp(30px,3.6vw,44px)!important;line-height:1.1!important;max-width:16em}
 </style>
 </head>
 <body>
@@ -3163,7 +3164,7 @@ function home(){
    {t:'Continuing Care Retirement Communities',img:'care-ccrc',d:'Several levels of care on one campus, so residents can stay as their needs change.',n:nCC,a:'href="#search" data-feat="ccrc"'}];
   const G0=GUIDES[0];
   app.innerHTML=`<section class="band" aria-labelledby="h-care"><div class="wrap">
-   <div class="shead rv"><div><h2 id="h-care">Explore senior living options</h2><p class="lede">Every kind of senior living, from an apartment with nothing to fix to round-the-clock nursing care. Counts come from state licenses and Medicare certification.</p></div><a class="lnk" href="#guide-types">Compare the types ${si('arrow',18,2)}</a></div>
+   <div class="shead rv"><div><p class="eyebrow nb-ey">One place for every level of senior care</p><h2 id="h-care" class="nb-h">Find the right senior living, close to the people you love</h2><p class="lede">Compare communities and care providers with transparent monthly pricing, combined reviews from Google, Yelp, and verified families, and public state &amp; Medicare inspection records.</p></div><a class="lnk" href="#guide-types">Compare the types ${si('arrow',18,2)}</a></div>
    <div class="bento">${CT.map((c,i)=>`<a class="ct rv d${i%4}" ${c.a}><img src="img/${c.img}.webp" alt="" loading="lazy" decoding="async"><div class="ct-b"><h3>${c.t}</h3><p>${c.d}</p><div class="ct-f"><span class="ct-n">${c.n!=null?c.n.toLocaleString()+' communities':'Not state-licensed · read the guide'}</span><span class="ct-go">${si('arrow',20,2)}</span></div></div></a>`).join('')}</div>
   </div></section>
 
