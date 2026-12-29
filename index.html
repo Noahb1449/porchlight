@@ -1210,6 +1210,8 @@ h3{font-weight:700;letter-spacing:-.01em}
 @media(max-width:420px){.navr .btn{padding-inline:13px;font-size:14px;min-height:40px}.navin{gap:8px}}
 #app>.band:first-child{padding-top:clamp(36px,4vw,56px)}
 .nb-ey{font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:0 0 10px}.nb-h{font-size:clamp(30px,3.6vw,44px)!important;line-height:1.1!important;max-width:16em}
+.tray-a{display:flex;gap:8px;align-items:center;margin-left:auto;flex:none}.tray-clr{min-height:44px}body.has-tray .mapfab{bottom:calc(var(--trayh,94px) + 28px)!important}
+@media(max-width:640px){.tray-a{margin-left:0}}
 </style>
 </head>
 <body>
@@ -3980,7 +3982,9 @@ function contactPage(){
 function tray(){const L=cmp.map(i=>byId[i]).filter(Boolean),t=$('#tray');document.body.classList.toggle('has-tray',!!L.length&&location.hash!=='#compare');
   if(!L.length||location.hash==='#compare'){t.innerHTML='';return}
   t.innerHTML=`<div class="tray" role="region" aria-label="Compare tray"><strong class="sm">Compare ${L.length}/3</strong><div class="slots">${L.map(f=>`<span class="chip">${esc(f.name.length>26?f.name.slice(0,25)+'…':f.name)}<button type="button" data-rm="${esc(f.id)}" aria-label="Remove ${esc(f.name)} from compare">×</button></span>`).join('')}</div>
-  ${L.length>=2?'<a class="btn pri" href="#compare">Compare now</a>':'<span class="mut sm">Pick 1 more</span>'}</div>`;
+  <div class="tray-a"><button type="button" class="btn tray-clr" id="trayClr">Clear</button>${L.length>=2?'<a class="btn pri" href="#compare">Compare now</a>':'<span class="mut sm">Pick 1 more</span>'}</div></div>`;
+  $('#trayClr',t).onclick=()=>{cmp=[];store('pl.cmp',cmp);$$('[data-cmp]').forEach(c=>c.checked=false);tray();toast('Comparison cleared.')};
+  requestAnimationFrame(()=>document.documentElement.style.setProperty('--trayh',(t.firstElementChild?.offsetHeight||0)+'px'));
   $$('[data-rm]',t).forEach(b=>b.onclick=()=>{cmp=cmp.filter(x=>x!==b.dataset.rm);store('pl.cmp',cmp);$$(`[data-cmp="${CSS.escape(b.dataset.rm)}"]`).forEach(c=>c.checked=false);tray()})}
 
 /* photo bundles: fill bundled listing photos when they scroll into view */
