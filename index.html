@@ -1212,6 +1212,39 @@ h3{font-weight:700;letter-spacing:-.01em}
 .nb-ey{font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:0 0 10px}.nb-h{font-size:clamp(30px,3.6vw,44px)!important;line-height:1.1!important;max-width:16em}
 .tray-a{display:flex;gap:8px;align-items:center;margin-left:auto;flex:none}.tray-clr{min-height:44px}body.has-tray .mapfab{bottom:calc(var(--trayh,94px) + 28px)!important}
 @media(max-width:640px){.tray-a{margin-left:0}}
+
+/* ---- header: bubble tabs + drop-down menu at every width ---- */
+.ptabs{display:flex;gap:6px;margin:0 auto 0 8px}
+.ptab,.com-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid var(--line2);border-radius:99px;background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background var(--t),border-color var(--t),color var(--t)}
+.ptab:hover{border-color:var(--ink);background:var(--sunk)}
+.ptab[aria-current=page],.com-btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.burger{display:inline-grid!important}
+.navr{gap:8px}
+#menu{position:absolute;left:auto;right:max(16px,calc((100vw - var(--wrap))/2 + 24px));top:calc(100% + 8px);width:min(400px,calc(100vw - 32px));flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 16px 16px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px rgb(0 0 0/.16);max-height:calc(100vh - 110px);overflow:auto;transition:opacity var(--t),transform var(--t);z-index:60}
+.nav:not(.open) #menu{opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden}
+#menu .nl{width:100%;justify-content:space-between;padding:14px 8px;border-radius:0;border-bottom:1px solid var(--line);font-size:16.5px}
+#menu .nl:hover,#menu .dd:hover>.nl,#menu .nl[aria-expanded=true]{background:none}
+#menu .ddp,#menu .ddp-loc{position:static;min-width:0;width:auto;box-shadow:none;border:0;padding:4px 0 10px;display:none;opacity:1;visibility:visible;transform:none;grid-template-columns:minmax(0,1fr)}
+#menu .nl[aria-expanded=true]+.ddp{display:block}#menu .nl[aria-expanded=true]+.ddp-loc{display:grid}
+#menu .only-mm{display:flex!important}
+#menu>a.nl[href="#search"]{display:flex!important}
+.mm-tab{display:none!important}
+@media(max-width:1250px){.ptab,.com-btn{padding:8px 14px;font-size:14.5px}}
+@media(max-width:860px){.ptabs{display:none}.mm-tab{display:flex!important}.navr{margin-left:auto}}
+@media(max-width:760px){.com-btn{display:none}}
+/* ---- Care Match Quiz ---- */
+.qz-w{padding-block:clamp(28px,4vw,48px)}
+.qz{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,44px)}
+.qz-h{font-size:clamp(22px,2.4vw,28px)!important;line-height:1.25!important;margin:0 0 16px;outline:0}
+.qz-bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden;margin-bottom:24px}.qz-bar i{display:block;height:100%;background:var(--primary);border-radius:inherit;transition:width .3s}
+.qz-o{display:grid;gap:12px}
+.qz-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 22px;text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:12px;font:500 16.5px/1.35 inherit;font-family:inherit;color:var(--ink);cursor:pointer;transition:border-color var(--t),background var(--t)}
+.qz-opt:hover{border-color:var(--ink)}
+.qz-opt i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line2)}
+.qz-opt[aria-checked=true]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--card))}.qz-opt[aria-checked=true] i{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 45%,transparent 50%)}
+.qz-in{display:grid;gap:8px}.qz-in label{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.qz-in input{height:52px;border:1px solid var(--line2);border-radius:10px;padding:0 16px;font-size:17px;background:var(--card)}
+.qz-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}.qz-nav .btn[disabled]{opacity:.45;cursor:not-allowed}
+.qz-why{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}.qz-why li{display:flex;gap:10px;align-items:flex-start;font-size:16.5px}.qz-why svg{flex:none;color:var(--primary);margin-top:3px}
 </style>
 </head>
 <body>
@@ -1220,7 +1253,9 @@ h3{font-weight:700;letter-spacing:-.01em}
 <header class="nav" id="nav"><div class="wrap navin">
  <a class="logo" href="#home" aria-label="Porchlight home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#C92F55"/><path d="M8 17.2 18 9.5l10 7.7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.2 16.4V27h13.6V16.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="18" cy="21.4" r="3.3" fill="#FFD27A"/></svg><span>Porchlight</span></a>
  <span class="ntag">Find a Place<br class="ntag-br"> to Call Home.</span>
+ <nav class="ptabs" aria-label="Quick links"><a class="ptab" href="#home">Home</a><a class="ptab" href="#quiz">Care Match Quiz</a></nav>
  <nav id="menu" aria-label="Main">
+  <a class="nl mm-tab" href="#home">Home</a><a class="nl mm-tab" href="#quiz">Care Match Quiz</a>
   <a class="nl" href="#search">Explore communities</a>
   <div class="dd"><button class="nl" type="button" aria-expanded="false" aria-controls="dd-care">Care types <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
    <div class="ddp" id="dd-care">
@@ -2882,14 +2917,14 @@ function search(){
 function route(){
   try{heroMod?.unmount()}catch(e){}
   const h=location.hash.slice(1)||'home';sel=null;closeMenu();
-  $$('#menu a.nl').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('#menu a.nl,.ptab').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.body.style.overflow='';closeDD();
   if(h.startsWith('f-'))facility(byId[h.slice(2)]);
   else if(h.startsWith('pl-'))plRoute(decodeURIComponent(h.slice(3)));
   else if(h.startsWith('manage-'))manageView(byId[h.slice(7)]);
   else if(h.startsWith('guide-'))guide(h.slice(6));
-  else ({search:results,community:communityView,compare,saved:savedView,about,'about-estimates':about,'about-compare':about,paying,'paying-va':paying,'paying-medicaid':paying,'paying-ltc':paying,'paying-home':paying,counties,'contact-us':contactPage,guides:guidesIndex,'list-your-community':listYour,privacy:()=>legal('privacy'),terms:()=>legal('terms'),'photo-credits':credits}[h]||home)();
-  gbarRender(h);tray();reveal();if(h!=='about-estimates'&&h!=='about-compare'&&!/^paying-/.test(h))window.scrollTo(0,0);
+  else ({search:results,community:communityView,compare,saved:savedView,about,'about-estimates':about,'about-compare':about,paying,'paying-va':paying,'paying-medicaid':paying,'paying-ltc':paying,'paying-home':paying,counties,'contact-us':contactPage,guides:guidesIndex,'list-your-community':listYour,privacy:()=>legal('privacy'),terms:()=>legal('terms'),'photo-credits':credits,quiz:quizView}[h]||home)();
+  $('#comBtn')?.classList.toggle('on',h==='list-your-community'||h==='community'||h.startsWith('manage-'));gbarRender(h);tray();reveal();if(h!=='about-estimates'&&h!=='about-compare'&&!/^paying-/.test(h))window.scrollTo(0,0);
 }
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2800)}
@@ -3840,7 +3875,52 @@ $('#signin')&&$('#signin').setAttribute('aria-label','Sign in for families');
 $('#comBtn').onclick=()=>go(user?.community?'community':'list-your-community');
 
 /* ---------- mobile menu ---------- */
+
+/* ---------- Care Match Quiz ---------- */
+const QZ=[
+ {k:'help',q:'How much help does your loved one need with daily tasks like bathing or dressing?',o:[['none','None, fully independent'],['some','Some reminders or a little help'],['daily','Hands-on help every day'],['nurse','Around-the-clock medical & nursing care']]},
+ {k:'mem',q:'Is your loved one living with memory loss or dementia?',o:[['no','No memory concerns'],['mild','Some forgetfulness'],['dx','Diagnosed dementia or Alzheimer’s'],['wander','Dementia with wandering or safety worries']]},
+ {k:'med',q:'What medical care is needed right now?',o:[['none','No ongoing medical care'],['meds','Help managing medications'],['rehab','Short-term rehab after a hospital stay'],['skilled','Ongoing skilled nursing, like wound care or IV therapy']]},
+ {k:'where',q:'Where should the community be?',input:true},
+ {k:'bud',q:'What monthly budget are you working with?',o:BUD.map(([v,l])=>[v,l==='Any budget'?'Not sure yet':l])},
+ {k:'pay',q:'How will care be paid for?',o:[['private','Savings, income or family'],['medicaid','Medicaid'],['va','VA Aid & Attendance'],['ltc','Long-term care insurance'],['unsure','Not sure yet']]}];
+let QA={},QI=0;
+function quizMatch(){
+  const a=QA,why=[];let care='assisted_living';
+  if(a.help==='nurse'||a.med==='skilled'||a.med==='rehab'){care='skilled_nursing';why.push(a.med==='rehab'?'Short-term rehab after a hospital stay is done in skilled nursing.':'Around-the-clock or skilled medical care needs a licensed nursing home.')}
+  else if(a.mem==='dx'||a.mem==='wander'){care='memory_care';why.push(a.mem==='wander'?'Memory care communities are secured for residents who may wander.':'Memory care has staff trained in dementia care and a secure setting.')}
+  else if(a.help==='none'&&a.med!=='meds'&&a.mem!=='mild'){care='independent_living';why.push('Independent living fits someone who manages daily tasks on their own.')}
+  else{care='assisted_living';why.push(a.help==='daily'?'Assisted living staff help with daily tasks every day.':'Assisted living gives help when it’s needed, with meals and activities included.')}
+  if(a.mem==='mild'&&care==='assisted_living')why.push('Ask each community how it supports residents with some forgetfulness.');
+  if(a.med==='meds'&&care==='assisted_living')why.push('Most assisted living communities can manage medications.');
+  const feat=a.pay==='medicaid'?['medicaid']:a.pay==='va'?['va']:[];
+  if(a.pay==='medicaid')why.push('Results are limited to communities that accept Medicaid.');
+  if(a.pay==='va')why.push('Results show communities that work with VA Aid & Attendance.');
+  if(a.pay==='ltc')why.push('Long-term care insurance usually covers assisted living, memory care and nursing homes. Check the policy’s rules.');
+  const [lo,hi]=(a.bud||'0-'+PMAX).split('-').map(Number);
+  return {care,why,feat,pmin:lo||0,pmax:hi||PMAX,q:(a.where||'').trim()}}
+function quizView(){
+  const n=QZ.length;
+  if(QI>=n){const m=quizMatch(),srch=m.care!=='independent_living';
+    const prev=S;S={...FRESH,q:m.q,care:srch?[m.care]:[],feat:m.feat,pmin:m.pmin,pmax:m.pmax};let cnt=null;try{cnt=srch?search().rows.length:null}catch(e){}const next=S;S=prev;
+    app.innerHTML=`<div class="wrap qz-w"><div class="qz"><p class="eyebrow nb-ey">Your care match</p><h1 class="qz-h">${esc(SV[m.care])}</h1>
+     <ul class="qz-why">${m.why.map(w=>`<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(w)}</span></li>`).join('')}</ul>
+     <p class="mut sm">This is a starting point, not medical advice. A doctor or a care assessment from the community can confirm the right level of care.</p>
+     <div class="qz-nav"><button class="btn" type="button" id="qzBack">← Change answers</button>${srch?`<button class="btn pri" type="button" id="qzGo">${cnt==null?'See matching communities':`See ${cnt.toLocaleString()} matching ${cnt===1?'community':'communities'}`} →</button>`:`<a class="btn pri" href="#guide-types">Read about independent living →</a>`}</div></div></div>`;
+    $('#qzBack').onclick=()=>{QI=n-1;quizView()};const g=$('#qzGo');if(g)g.onclick=()=>{S=next;go('search')};return}
+  const it=QZ[QI],v=QA[it.k];
+  app.innerHTML=`<div class="wrap qz-w"><div class="qz"><p class="eyebrow nb-ey">Care match · Question ${QI+1} of ${n}</p><h1 class="qz-h" id="qzq">${esc(it.q)}</h1>
+   <div class="qz-bar" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${QI+1}" aria-label="Question ${QI+1} of ${n}"><i style="width:${(QI+1)/n*100}%"></i></div>
+   ${it.input?`<div class="qz-in"><label for="qzw">City, county or ZIP code</label><input id="qzw" type="text" value="${esc(v||S.q||'')}" placeholder="For example Nashville, TN or 37203" autocomplete="off"><p class="mut sm">Leave it blank to search all of Tennessee.</p></div>`
+   :`<div class="qz-o" role="radiogroup" aria-labelledby="qzq">${it.o.map(([k,l])=>`<button type="button" role="radio" class="qz-opt" data-qo="${esc(k)}" aria-checked="${v===k}"><span>${esc(l)}</span><i aria-hidden="true"></i></button>`).join('')}</div>`}
+   <div class="qz-nav"><button class="btn" type="button" id="qzPrev" ${QI?'':'disabled'}>← Previous</button><button class="btn pri" type="button" id="qzNext" ${it.input||v?'':'disabled'}>${QI===n-1?'See my match':'Next'} →</button></div></div></div>`;
+  $$('[data-qo]').forEach(b=>b.onclick=()=>{QA[it.k]=b.dataset.qo;$$('[data-qo]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#qzNext').disabled=false});
+  const w=$('#qzw');if(w)w.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#qzNext').click()}};
+  $('#qzPrev').onclick=()=>{if(QI){QI--;quizView()}};
+  $('#qzNext').onclick=()=>{if(w)QA.where=w.value;QI++;quizView();window.scrollTo(0,0);$('#qzq')?.focus?.()};
+}
 function closeMenu(){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{if($('#nav').classList.contains('open')&&!e.target.closest('#menu,#burger'))closeMenu()});
 $('#burger').onclick=()=>{const o=!$('#nav').classList.contains('open');$('#nav').classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o);if(o)$('#menu a').focus()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){closeMenu();$('#burger').focus()}});
 
