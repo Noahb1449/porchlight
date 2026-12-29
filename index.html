@@ -1199,6 +1199,16 @@ h3{font-weight:700;letter-spacing:-.01em}
 
 .nb-r .rv-sample{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--sunk);border:1px solid var(--line2);color:var(--mut)}
 @media(min-width:1101px){body.nomap .mapfab{display:none!important}}
+
+/* tagline in the header; home starts with the care types */
+.ntag{flex:none;font-weight:600;font-size:15px;line-height:1.2;color:var(--mut);padding-left:16px;margin-left:-6px;border-left:1px solid var(--line2);white-space:nowrap}
+.ntag-br{display:none}
+@media(max-width:1400px){.ntag{font-size:13.5px}.ntag-br{display:inline}}
+@media(max-width:1100px){.ntag{font-size:13px;padding-left:12px;margin-left:-4px}}
+@media(max-width:420px){.ntag{font-size:12px;padding-left:10px;margin-left:-6px}.logo span{font-size:19px}}
+@media(min-width:1101px){#menu>a.nl[href="#search"]{display:none}}
+@media(max-width:420px){.navr .btn{padding-inline:13px;font-size:14px;min-height:40px}.navin{gap:8px}}
+#app>.band:first-child{padding-top:clamp(36px,4vw,56px)}
 </style>
 </head>
 <body>
@@ -1206,6 +1216,7 @@ h3{font-weight:700;letter-spacing:-.01em}
 <p class="pv">Preview with real licensing and Medicare data.<span class="pv-long"> Accounts, saved communities and requests stay in this browser and are never sent.</span><span class="pv-short"> Nothing you enter is sent.</span></p>
 <header class="nav" id="nav"><div class="wrap navin">
  <a class="logo" href="#home" aria-label="Porchlight home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#C92F55"/><path d="M8 17.2 18 9.5l10 7.7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.2 16.4V27h13.6V16.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="18" cy="21.4" r="3.3" fill="#FFD27A"/></svg><span>Porchlight</span></a>
+ <span class="ntag">Find a Place<br class="ntag-br"> to Call Home.</span>
  <nav id="menu" aria-label="Main">
   <a class="nl" href="#search">Explore communities</a>
   <div class="dd"><button class="nl" type="button" aria-expanded="false" aria-controls="dd-care">Care types <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -3151,9 +3162,7 @@ function home(){
    {t:'Skilled Nursing',img:'care-nursing',d:'24-hour nursing care and short-term rehabilitation.',n:n('skilled_nursing'),a:'href="#search" data-care="skilled_nursing"'},
    {t:'Continuing Care Retirement Communities',img:'care-ccrc',d:'Several levels of care on one campus, so residents can stay as their needs change.',n:nCC,a:'href="#search" data-feat="ccrc"'}];
   const G0=GUIDES[0];
-  app.innerHTML=`<section class="hero09"><div class="pl-hero" id="pl3d"><div class="pl-fallback hero-fallback wrap"><h1>Find a Place to Call Home.</h1><p class="lede">Explore senior living communities across the country and find the right place for the next chapter of life.</p></div></div></section>
-
-  <section class="band" aria-labelledby="h-care"><div class="wrap">
+  app.innerHTML=`<section class="band" aria-labelledby="h-care"><div class="wrap">
    <div class="shead rv"><div><h2 id="h-care">Explore senior living options</h2><p class="lede">Every kind of senior living, from an apartment with nothing to fix to round-the-clock nursing care. Counts come from state licenses and Medicare certification.</p></div><a class="lnk" href="#guide-types">Compare the types ${si('arrow',18,2)}</a></div>
    <div class="bento">${CT.map((c,i)=>`<a class="ct rv d${i%4}" ${c.a}><img src="img/${c.img}.webp" alt="" loading="lazy" decoding="async"><div class="ct-b"><h3>${c.t}</h3><p>${c.d}</p><div class="ct-f"><span class="ct-n">${c.n!=null?c.n.toLocaleString()+' communities':'Not state-licensed · read the guide'}</span><span class="ct-go">${si('arrow',20,2)}</span></div></div></a>`).join('')}</div>
   </div></section>
