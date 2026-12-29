@@ -1077,6 +1077,38 @@ a.rvc:hover{border-color:var(--line2);box-shadow:0 6px 20px -12px rgba(0,0,0,.25
 @media(max-width:900px){.rv-hero{grid-template-columns:1fr;gap:18px}.pvh-g,.pv-two,.pv-id{grid-template-columns:1fr}.pvh-card{justify-self:start}.pv-stats{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.plc{grid-template-columns:1fr}.plc-q{flex-direction:row!important;text-align:left}.pvh-card{gap:14px;padding:18px}.pvh-id b{font-size:21px}.pvh-card .qr{width:84px;height:84px}.pv-feat,.pv-steps{grid-template-columns:1fr}.rv-cats{grid-template-columns:1fr 1fr}.idc{flex-direction:column-reverse;align-items:flex-start}.pvri{flex-wrap:wrap}.pvri-a{justify-content:flex-start}.pvs b{font-size:26px}}
 
+/* provider portal (SeniorsScape-style) */
+.pvp-bg{background:color-mix(in srgb,var(--accent-soft) 70%,var(--bg));border-bottom:1px solid var(--line)}
+.pvp{padding-block:36px 40px;font-family:'Plus Jakarta Sans',sans-serif}
+.pvp-h{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.pvp-eb{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.pvp h1{font:800 clamp(26px,3vw,36px)/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;margin:8px 0 10px;max-width:30ch}
+.pvp-h p{color:var(--mut);font-size:17px;max-width:62ch}
+.pvp-cta{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;min-height:50px;padding-inline:22px;border-radius:12px}
+.pvp-cta:hover{filter:brightness(.95)}
+.pvp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.pvp-s{display:grid;gap:6px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px}
+.pvp-s:nth-child(even){border-left-color:color-mix(in srgb,var(--accent) 70%,#2c6e3f)}
+.pvp-s span{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pvp-s b{font:800 34px/1.05 'Plus Jakarta Sans',sans-serif}
+.pvp-s small{color:var(--mut);font-size:14px;line-height:1.45}
+.pvp-two{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:16px}
+.pvp-c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.pvp-c h2{font:800 21px/1.2 'Plus Jakarta Sans',sans-serif;margin-bottom:6px}
+.pvp-r{padding:16px 0;display:grid;gap:10px;justify-items:start}.pvp-r+.pvp-r{border-top:1px solid var(--line)}
+.pvp-rh{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;flex-wrap:wrap}
+.pvp-rh b{font-size:16px}
+.pvp-r p{font-size:16px}
+.pvp-b{font-size:13px;font-weight:700;border-radius:99px;padding:4px 11px}
+.pvp-b.warn{background:var(--est-soft);color:var(--est)}.pvp-b.ok{background:var(--accent-soft);color:var(--accent-ink)}
+.pvp-ob{min-height:40px;border-color:var(--accent);color:var(--accent-ink);font-size:14.5px;border-radius:10px}
+.pvp-i{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;display:grid;gap:6px}
+.pvp-i b{font-size:17px}.pvp-i p{color:var(--mut);font-size:14.5px}
+.pvp-n{margin-top:16px;color:var(--mut);font-size:14px}
+.pvp-sample{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--mut);font-size:14px}
+@media(max-width:900px){.pvp-stats{grid-template-columns:1fr 1fr}.pvp-two{grid-template-columns:1fr}}
+@media(max-width:560px){.pvp-s b{font-size:28px}.pvp-cta{width:100%}.pvp-s{padding:16px}}
+
 .plid-box{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--sunk);margin-bottom:14px}
 
 .gbar{position:sticky;top:76px;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -1135,12 +1167,12 @@ body.has-gbar .rvs,body.has-gbar .plc,body.has-gbar [id]{scroll-margin-top:200px
     <a href="#paying"><span><b>Paying for senior living</b><small>VA benefits, Medicaid, insurance, home equity</small></span></a>
     <a class="dd-all" href="#guides">All guides →</a>
    </div></div>
-  <a class="nl" href="#list-your-community">For providers</a>
+  <a class="nl only-mm" href="#list-your-community">For providers</a>
   <a class="nl" href="#about">About us</a>
   <a class="nl only-mm com-nl" href="#community" data-csign="in"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M7 10h4M7 14h4M7 18h4M3 21h18"/></svg><span class="cl-t">Community sign in</span></span></a>
   <a class="nl only-mm" href="#saved">Saved communities</a>
  </nav>
- <div class="navr"><button class="btn ghost com-btn" id="comBtn" type="button" data-csign="in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M7 10h4M7 14h4M7 18h4M3 21h18"/></svg><span class="cl-l">Community sign in</span><span class="cl-s">Communities</span></button>
+ <div class="navr"><button class="btn ghost com-btn" id="comBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M7 10h4M7 14h4M7 18h4M3 21h18"/></svg><span class="cl-l">Community sign in</span><span class="cl-s">Communities</span></button>
   <a class="icon-btn sv" href="#saved" aria-label="Saved communities"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.5s-7.4-4.5-9.3-9C1.3 7.8 3.6 4.5 7.1 4.5c2 0 3.5 1 4.9 2.8 1.4-1.8 2.9-2.8 4.9-2.8 3.5 0 5.8 3.3 4.4 7-1.9 4.5-9.3 9-9.3 9z"/></svg><span class="badge" id="savedN" hidden></span></a>
   <span id="acct"></span><button class="icon-btn burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></header>
@@ -2827,7 +2859,7 @@ function gbarRender(h){const g=$('#gbar');if(!g)return;if(h==='search'){g.innerH
 /* ---------- search form + address drop-down ---------- */
 const BUD=[['0-'+PMAX,'Any budget'],['0-3000','Under $3,000/mo'],['3000-5000','$3,000–$5,000/mo'],['5000-7000','$5,000–$7,000/mo'],['7000-'+PMAX,'$7,000+/mo']];
 function searchForm(mode){const hero=mode==='hero',bar=mode==='bar';return `<form class="sf ${hero?'':'compact'} ${bar?'gsf':''}" id="sf" role="search" novalidate>
- <div class="fld ac wide"><label for="q">Location</label><input id="q" type="text" value="${esc(S.q)}" placeholder="Address, ZIP code, city or community" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acl"><div class="acp" id="acp" hidden><ul id="acl" role="listbox" aria-label="Location suggestions"></ul><p class="acn">Pick your town and ZIP. The full site suggests verified street addresses.</p></div><p class="sr-only" id="acs" role="status" aria-live="polite"></p></div>
+ <div class="fld ac wide"><label for="q">Location, Neighborhood, or Zip</label><input id="q" type="text" value="${esc(S.q)}" placeholder="Address, ZIP code, city or community" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acl"><div class="acp" id="acp" hidden><ul id="acl" role="listbox" aria-label="Location suggestions"></ul><p class="acn">Pick your town and ZIP. The full site suggests verified street addresses.</p></div><p class="sr-only" id="acs" role="status" aria-live="polite"></p></div>
  <div class="fld"><label for="care">Care type</label><select id="care"><option value="">All care types</option>${Object.entries(SV).map(([k,v])=>`<option value="${k}" ${S.care.length===1&&S.care[0]===k?'selected':''}>${v}</option>`).join('')}</select></div>
  ${hero||bar?`<div class="fld"><label for="bud">${bar?'Monthly budget':'Budget'}</label><select id="bud">${BUD.map(([v,l])=>`<option value="${v}" ${v===(S.pmin||0)+'-'+S.pmax?'selected':''}>${l}</option>`).join('')}</select></div>`:''}
  <button class="btn pri">${ICON.search}<span>Search</span></button></form>`}
@@ -3567,10 +3599,17 @@ document.addEventListener('change',e=>{if(e.target.id==='rvS'){const l=$('#rvl')
 
 /* ---------- For providers page ---------- */
 function listYour(){
-  app.innerHTML=`<div class="pv-hero"><div class="wrap pvh-g"><div><span class="eyebrow">Porchlight for providers</span><h1>Claim your listing, manage openings and reply to reviews</h1>
-   <p class="lede">Your community is already on Porchlight: every listing starts from the state license or Medicare certification, and each one has its own Porchlight ID. Claiming is free.</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="btn pri lg" href="#pvfind">Find your Porchlight ID</a><button class="btn lg" data-csign="in">Community sign in</button></div></div>
-   <div class="pvh-card" aria-hidden="true"><div class="pvh-id"><span class="mut sm">Porchlight ID</span><b>PL-TN-482913</b><span class="mut sm">Sample community · Nashville, TN</span></div>${qrSVG('https://porchlight.example/#pl-PL-TN-482913',110)}</div></div></div>
+  app.innerHTML=`<div class="pvp-bg"><div class="wrap pvp">
+   <div class="pvp-h"><div><span class="pvp-eb">Porchlight Pro · Provider portal</span><h1>Claim your listing, manage openings, and reply to reviews</h1>
+    <p>Free listing claims start the provider relationship; verified updates keep pricing and unit availability fresh for families.</p></div>
+    <a class="btn pvp-cta" href="#pvfind">Claim or verify a community</a></div>
+   <div class="pvp-stats">${[['New leads (December)','38','Direct tour &amp; pricing inquiries routed to admissions'],['Tours booked','12','Median response time: 2 hours'],['Profile views','2,140','Local family &amp; discharge planner searches'],['Combined score','4.6 ★','318 reviews across Porchlight, Google &amp; Yelp']].map(([a,b,c])=>`<div class="pvp-s"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('')}</div>
+   <div class="pvp-two"><div class="pvp-c"><h2>Reviews waiting for owner reply</h2>
+     <div class="pvp-r"><div class="pvp-rh"><b>Yelp · Robert K. ${stars(4,14)}</b><span class="pvp-b warn">Needs reply</span></div><p>“Lovely grounds and good food. Billing for care levels took a while to understand…”</p><button class="btn pvp-ob" type="button" data-pvdemo>Draft owner response</button></div>
+     <div class="pvp-r"><div class="pvp-rh"><b>Porchlight Verified · Daughter of resident ${stars(5,14)}</b><span class="pvp-b ok">Owner replied</span></div><p>“We toured six places. This was the only one where residents were busy and engaged at 3pm.”</p></div></div>
+    <div class="pvp-c"><h2>Latest family inquiry</h2><div class="pvp-i"><b>Susan P. — Seeking Memory Care for mother</b><p>Move-in timing: Within 30 days · Payment: VA Aid &amp; Attendance + LTC insurance</p></div>
+     <p class="pvp-n">Every inquiry, email and invoice from Porchlight carries your community’s Porchlight ID (like PL-TN-482913) and its matching QR code, so your team always knows which community it’s for.</p></div></div>
+   <p class="pvp-sample"><span class="chip est">Sample</span> This is a sample dashboard with illustrative numbers. Claim your community to see your own.</p></div></div>
   <div class="wrap" style="padding-bottom:96px">
    <section class="pv-sec"><div class="shead"><div><h2>What you get</h2><p class="lede">Everything families look at, and everything you need to answer them.</p></div></div>
     <div class="pv-feat">${[['chat','Family inquiries, sent to you','Tour and pricing requests go straight to your admissions team, with the move-in timing, care needed and how they plan to pay.'],
@@ -3581,13 +3620,6 @@ function listYour(){
      ['doc','Insights','Track profile views, inquiries, tours booked and your review score month by month.'],
      ['users','Team access','Add your executive director, admissions and marketing staff under one community account.'],
      ['shield','A QR code that brings in reviews','Your Porchlight ID comes with a QR code. Put it on brochures, the front desk or move-in packets so families can find you and leave a review.']].map(([i,t,d],k)=>`<div class="panel pvf rv d${k%3}"><span class="ddi">${si(i)}</span><h3>${t}</h3><p class="mut">${d}</p></div>`).join('')}</div></section>
-   <section class="pv-sec"><div class="shead"><div><span class="eyebrow" style="font-size:13px">Sample dashboard</span><h2>What your dashboard looks like</h2><p class="lede">Illustrative numbers for a sample community, not real data.</p></div><span class="chip est">Sample</span></div>
-    <div class="pv-dash"><div class="pv-stats">${[['New inquiries this month','38','Tour and pricing requests sent to admissions'],['Tours booked','12','Median reply time: 2 hours'],['Profile views','2,140','Families and discharge planners nearby'],['Review score','4.6 ★','From 41 Porchlight reviews']].map(([a,b,c])=>`<div class="pvs"><span>${a}</span><b>${b}</b><small class="mut">${c}</small></div>`).join('')}</div>
-     <div class="pv-two"><div class="panel"><h3>Reviews waiting for a reply</h3>
-      <div class="pvr"><div class="pvr-h"><b>Robert K. · ${stars(4,13)}</b><span class="chip warn">Needs reply</span></div><p class="mut">“Lovely grounds and good food. Billing for care levels took a while to understand.”</p><button class="btn sm" type="button" disabled>Write a reply</button></div>
-      <div class="pvr"><div class="pvr-h"><b>Daughter of a resident · ${stars(5,13)}</b><span class="chip good">Replied</span></div><p class="mut">“We toured six places. This was the only one where residents were busy and engaged at 3pm.”</p></div></div>
-      <div class="panel"><h3>Latest family inquiry</h3><div class="pvi"><b>Susan P. · Looking for memory care for her mother</b><p class="mut sm">Move-in timing: within 30 days · Paying with: VA Aid &amp; Attendance and long-term care insurance</p><button class="btn sm pri" type="button" disabled>Reply to Susan</button></div>
-       <p class="mut sm" style="margin-top:14px">Every inquiry and email from Porchlight includes your Porchlight ID, so your team always knows which community it’s for.</p></div></div></div></section>
    <section class="pv-sec" id="pvfind"><div class="pv-two pv-id"><div class="panel"><span class="ddi">${si('shield')}</span><h2 style="font-size:28px;margin-top:14px">Your Porchlight ID</h2>
      <p class="mut" style="margin-top:8px">Each community has its own permanent ID, like <b>PL-TN-482913</b>, and a QR code to match. You’ll use it to:</p>
      <ul class="pv-ul"><li>Create your community account and claim your listing</li><li>Reference your community in every email, call and invoice with Porchlight</li><li>Print on brochures and at the front desk so families can scan to see your page and review you</li></ul>
@@ -3601,6 +3633,7 @@ function listYour(){
   $('#pvq').onsubmit=e=>{e.preventDefault();const raw=$('#pvqi').value.trim();if(!raw)return;let R;
     if(plLooks(raw)){const f=plFind(raw);R=f?[f]:[]}else{const T=norm(raw).split(' ').filter(Boolean);R=F.filter(f=>{const h=norm(`${f.name} ${f.c} ${f.z} ${f.sc}`);return T.every(t=>h.includes(t))}).slice(0,10)}
     $('#pvr').innerHTML=R.length?R.map(f=>`<li class="cmi pvri">${qrSVG(plURL(f),64,f.name)}<div><b>${esc(f.name)}</b><span class="mut sm">${esc(f.a||'')}, ${esc(f.c)}, ${f.sc} · ${esc(f.t)}</span><span class="plid-chip">${esc(f.pl)}</span></div><div class="pvri-a"><a class="btn sm" href="#f-${esc(f.id)}">View listing</a><button class="btn sm pri" data-plclaim="${esc(f.id)}">Claim with this ID</button></div></li>`).join(''):`<li class="mut" style="padding:12px 0">${plLooks(raw)?'No community has that Porchlight ID. Check for a typo; IDs look like PL-TN-123456.':'No community matched. Try the name on your state license, or a city or ZIP.'}</li>`};
+  $$('[data-pvdemo]').forEach(b=>b.onclick=()=>toast('Claim your community to reply to reviews.'));
   reveal()}
 
 /* ---------- community dashboard: ID card, inquiries and review replies ---------- */
@@ -3684,9 +3717,10 @@ function manageView(f){
   $$('[data-pr]').forEach(b=>b.onclick=()=>{const [x]=ph.splice(+b.dataset.pr,1);URL.revokeObjectURL(x.url);manageView(f)})}
 // signed-in community accounts get a shortcut to their dashboard next to "Sign out"
 const _acct=acct;acct=function(){_acct();const lab=user?.community?'My communities':'Community sign in';
-  $$('.cl-l,.cl-t').forEach(x=>x.textContent=lab);$$('.cl-s').forEach(x=>x.textContent=user?.community?'My communities':'Communities');
+  $$('.cl-t').forEach(x=>x.textContent=lab);$$('.cl-l,.cl-s').forEach(x=>x.textContent=user?.community?'My communities':'For Providers');
   $('#comBtn').hidden=!!(user&&!user.community)};
 $('#signin')&&$('#signin').setAttribute('aria-label','Sign in for families');
+$('#comBtn').onclick=()=>go(user?.community?'community':'list-your-community');
 
 /* ---------- mobile menu ---------- */
 function closeMenu(){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
